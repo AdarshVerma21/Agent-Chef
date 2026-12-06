@@ -1,24 +1,57 @@
-# AI Engineering Course – Module 1 (Groq Edition)
+# Agent-Chef (AI Engineering – Module 1)
 
-Fully free — powered by [Groq](https://console.groq.com) + Llama 3.
+Interactive Streamlit multi-page AI engineering curriculum and multimodal Personal Chef application powered by Groq (`llama3-70b-8192` and `llama-3.2-11b-vision-preview`).
 
-## Quick start
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A["Streamlit Multi-Page App (app.py & pages/)"] --> B["Shared Groq Client & Styles (utils.py)"]
+  B --> C["Text & Tool Lessons (llama3-70b-8192)"]
+  B --> D["Multimodal & Personal Chef (Pillow + llama-3.2-11b-vision-preview)"]
+  C --> E["Interactive Responses (Tools, Memory & Feedback)"]
+  D --> E
+```
+
+---
+
+## Tech Stack
+
+- **Frontend & Multi-Page UI:** Streamlit (`streamlit>=1.35.0`)
+- **LLM & Vision Inference:** Groq SDK (`groq>=0.9.0`) — `llama3-70b-8192` (text lessons) and `llama-3.2-11b-vision-preview` (multimodal & Personal Chef)
+- **Image Processing:** Pillow (`Pillow>=10.0.0`)
+
+---
+
+## Quickstart
+
+### 1. Clone & Install
 
 ```bash
+git clone https://github.com/AdarshVerma21/Agent-Chef.git
+cd Agent-Chef
 pip install -r requirements.txt
+```
+
+### 2. Configure API Key
+
+Get a free API key from [Groq Console](https://console.groq.com) and enter it in the app UI (or export `GROQ_API_KEY` in your environment / Streamlit secrets).
+
+### 3. Run the App
+
+```bash
 streamlit run app.py
 ```
 
-Get your **free** Groq API key at → https://console.groq.com  
-No credit card required. 14 400 requests / day on the free tier.
+### Repository Structure
 
-## Structure
-
-```
-ai_course_groq/
-├── app.py                                   # Home / overview
-├── utils.py                                 # Shared Groq helper + styles
-├── requirements.txt
+```text
+Agent-Chef/
+├── app.py                                   # Home & course overview
+├── utils.py                                 # Shared Groq configuration & UI styles
+├── requirements.txt                         # Python dependencies
 └── pages/
     ├── 1_📖_Introduction.py
     ├── 2_📚_Resources.py
@@ -29,24 +62,3 @@ ai_course_groq/
     ├── 7_👨‍🍳_Lesson5_Personal_Chef.py
     └── 8_📝_Feedback.py
 ```
-
-## Models used (all free)
-
-| Page | Model |
-|------|-------|
-| All text lessons | `llama3-70b-8192` |
-| Lesson 4 + Chef (vision) | `llama-3.2-11b-vision-preview` |
-
-## Deploy on Streamlit Community Cloud
-
-1. Push this folder to a public GitHub repo
-2. Go to https://share.streamlit.io → **New app** → select `app.py`
-3. (Optional) Add your key as a secret:
-   ```toml
-   GROQ_API_KEY = "gsk_..."
-   ```
-   Then in `utils.py` replace the input field with:
-   ```python
-   import os
-   api_key = os.environ.get("GROQ_API_KEY", "")
-   ```
